@@ -1,0 +1,110 @@
+{
+  "cities": {
+    "Chicago": {"state": "Illinois", "lat": 41.8781, "lon": -87.6298},
+    "Rockford": {"state": "Illinois", "lat": 42.2711, "lon": -89.0940},
+    "Joliet": {"state": "Illinois", "lat": 41.5250, "lon": -88.0817},
+    "Naperville": {"state": "Illinois", "lat": 41.7508, "lon": -88.1535},
+    "Springfield": {"state": "Illinois", "lat": 39.7817, "lon": -89.6501},
+    "Peoria": {"state": "Illinois", "lat": 40.6936, "lon": -89.5890},
+    "Champaign": {"state": "Illinois", "lat": 40.1164, "lon": -88.2434},
+    "Bloomington": {"state": "Illinois", "lat": 40.4842, "lon": -88.9937},
+    "Moline": {"state": "Illinois", "lat": 41.5067, "lon": -90.5151},
+    "Quincy": {"state": "Illinois", "lat": 39.9356, "lon": -91.4099},
+    "Des Moines": {"state": "Iowa", "lat": 41.5868, "lon": -93.6250},
+    "Cedar Rapids": {"state": "Iowa", "lat": 41.9779, "lon": -91.6656},
+    "Davenport": {"state": "Iowa", "lat": 41.5236, "lon": -90.5776},
+    "Sioux City": {"state": "Iowa", "lat": 42.4963, "lon": -96.4049},
+    "Waterloo": {"state": "Iowa", "lat": 42.4928, "lon": -92.3429},
+    "Iowa City": {"state": "Iowa", "lat": 41.6611, "lon": -91.5302},
+    "Council Bluffs": {"state": "Iowa", "lat": 41.2619, "lon": -95.8608},
+    "Ames": {"state": "Iowa", "lat": 42.0308, "lon": -93.6319},
+    "Dubuque": {"state": "Iowa", "lat": 42.5006, "lon": -90.6646},
+    "Burlington": {"state": "Iowa", "lat": 40.8075, "lon": -91.1129}
+  },
+  "roads": {
+    "Chicago": [
+      {"to": "Rockford", "road": "I-90", "time": 92, "distance": 89},
+      {"to": "Naperville", "road": "I-290", "time": 41, "distance": 33},
+      {"to": "Joliet", "road": "I-55", "time": 50, "distance": 45}
+    ],
+    "Rockford": [
+      {"to": "Chicago", "road": "I-90", "time": 92, "distance": 89},
+      {"to": "Dubuque", "road": "US-20", "time": 100, "distance": 95}
+    ],
+    "Joliet": [
+      {"to": "Chicago", "road": "I-55", "time": 50, "distance": 45},
+      {"to": "Moline", "road": "I-80", "time": 138, "distance": 137}
+    ],
+    "Naperville": [
+      {"to": "Chicago", "road": "I-290", "time": 41, "distance": 33}
+    ],
+    "Moline": [
+      {"to": "Joliet", "road": "I-80", "time": 138, "distance": 137},
+      {"to": "Peoria", "road": "I-74", "time": 86, "distance": 93},
+      {"to": "Davenport", "road": "I-74", "time": 11, "distance": 5}
+    ],
+    "Peoria": [
+      {"to": "Moline", "road": "I-74", "time": 86, "distance": 93},
+      {"to": "Springfield", "road": "I-155", "time": 73, "distance": 73},
+      {"to": "Bloomington", "road": "I-74", "time": 40, "distance": 40}
+    ],
+    "Bloomington": [
+      {"to": "Peoria", "road": "I-74", "time": 40, "distance": 40},
+      {"to": "Champaign", "road": "I-74", "time": 55, "distance": 55}
+    ],
+    "Champaign": [
+      {"to": "Bloomington", "road": "I-74", "time": 55, "distance": 55},
+      {"to": "Springfield", "road": "I-72", "time": 91, "distance": 86}
+    ],
+    "Springfield": [
+      {"to": "Peoria", "road": "I-155", "time": 73, "distance": 73},
+      {"to": "Champaign", "road": "I-72", "time": 91, "distance": 86},
+      {"to": "Quincy", "road": "I-72", "time": 110, "distance": 114}
+    ],
+    "Quincy": [
+      {"to": "Springfield", "road": "I-72", "time": 110, "distance": 114}
+    ],
+    "Davenport": [
+      {"to": "Moline", "road": "I-74", "time": 11, "distance": 5},
+      {"to": "Iowa City", "road": "I-80", "time": 55, "distance": 55}
+    ],
+    "Iowa City": [
+      {"to": "Davenport", "road": "I-80", "time": 55, "distance": 55},
+      {"to": "Cedar Rapids", "road": "I-380", "time": 32, "distance": 28},
+      {"to": "Des Moines", "road": "I-80", "time": 115, "distance": 115},
+      {"to": "Burlington", "road": "US-218", "time": 97, "distance": 79}
+    ],
+    "Cedar Rapids": [
+      {"to": "Iowa City", "road": "I-380", "time": 32, "distance": 28},
+      {"to": "Waterloo", "road": "I-380", "time": 55, "distance": 55},
+      {"to": "Dubuque", "road": "US-151", "time": 75, "distance": 72}
+    ],
+    "Waterloo": [
+      {"to": "Cedar Rapids", "road": "I-380", "time": 55, "distance": 55},
+      {"to": "Dubuque", "road": "US-20", "time": 95, "distance": 91}
+    ],
+    "Dubuque": [
+      {"to": "Cedar Rapids", "road": "US-151", "time": 75, "distance": 72},
+      {"to": "Waterloo", "road": "US-20", "time": 95, "distance": 91},
+      {"to": "Rockford", "road": "US-20", "time": 100, "distance": 95}
+    ],
+    "Des Moines": [
+      {"to": "Ames", "road": "I-35", "time": 38, "distance": 34},
+      {"to": "Iowa City", "road": "I-80", "time": 115, "distance": 115},
+      {"to": "Sioux City", "road": "I-29", "time": 190, "distance": 200}
+    ],
+    "Ames": [
+      {"to": "Des Moines", "road": "I-35", "time": 38, "distance": 34}
+    ],
+    "Sioux City": [
+      {"to": "Des Moines", "road": "I-29", "time": 190, "distance": 200},
+      {"to": "Council Bluffs", "road": "I-29", "time": 90, "distance": 95}
+    ],
+    "Council Bluffs": [
+      {"to": "Sioux City", "road": "I-29", "time": 90, "distance": 95}
+    ],
+    "Burlington": [
+      {"to": "Iowa City", "road": "US-218", "time": 97, "distance": 79}
+    ]
+  }
+}
