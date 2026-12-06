@@ -15,6 +15,8 @@ def main():
     name = ()
     choices = ()
 
+
+def UI():
     root = tk.Tk()
     root.title(title)
     root.geometry(size)
@@ -39,6 +41,21 @@ def main():
     obj_row = tk.Frame(frame)
     obj_row.pack(fill="x", pady=(10, 0))
     tk.Label(obj_row, text="Rank by").pack(side="left", padx=(0,10))
-    for text in Objectives:
-        tk.Radiobutton(obj_row, text=text, value=text)
+    for text in objectives:
+        tk.Radiobutton(obj_row, text=text, value=text, variable=objective_var).pack(side="left", padx=(0, 16))
 
+    box = tk.Frame(frame)
+    box.pack(fill="both", expand=True, pady=(10, 0))
+    output = tk.Text(box, height=18, wrap="none", font=("Courier", 10), state="disabled", background="#fcfcfc", padx=8, pady=6)
+    scroll = tk.Scrollbar(box, orient="vertical", command=output.yview)
+    output.configure(yscrollcommand=scroll.set)
+    output.grid(row=0, column=0, sticky="nsew")
+    scroll.grid(row=0, column=1, sticky="ns")
+    box.rowconfigure(0, weight=1)
+    box.columnconfigure(0, weight=1)
+
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
