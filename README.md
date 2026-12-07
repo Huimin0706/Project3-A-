@@ -4,7 +4,27 @@
 - Haiyun Chen
 - Huimin Fan
 
-## Cities that we used
+## How to RUN
+1. Make sure Python 3 is installed;
+2. Make sure both `main.py` and `world_data.json` are in the same directory;
+3. Run the application with the command in VSCode: 
+```bash
+python main.py
+```
+or
+```bash
+py main.py
+```
+4. Select your starting city, destination city and optimization mode ("Fastest time" or "Shortest distance");
+
+
+## File Structure
+- `main.py`: The main driver containing the A* algorithm and Tkinter GUI.
+- `world_data.json`: The dataset containing the coordinates of the cities and the highway connections (roads, time, distance).
+- `README.md`: Documentation and reflection for the project.
+
+
+## Cities Used
 - Illinois: Chicago, Rockford, Joliet, Naperville, SpringField, Peoria, Champaign, Bloomington, Moline, Quincy
 - Iowa: Des Monies, Cedar Rapids, Iowa City, Davenport, Sioux City, Waterloo, Iowa City, Council Bluffs, Ames, Dubuque, Burlington
 
@@ -28,11 +48,10 @@ The function returns a dictionary containing the following information:
 - *Calculate heuristics (h)*: When you are in Chicago and your destination is Des Moines, your code will extract the lat and lon of these two cities from Cities and use the Haversine formula to calculate the straight-line distance as the h-value.
 
 
-## Reflection
+## Contributions
 
-|          /          |              Haiyun Chen            |     Huimin Fan    |
+| /  | Haiyun Chen | Huimin Fan |
 | :-----------------: | :---------------------------------: | :---------------: |
-|  Create the World   | Choosing the best cities and routes | Finding city maps |
-|    Implement A*     |             |            |
-| Create an Interface |             |            |
-|       Extend        |             |            |
+| **Create the World** | Collected Illinois city data & routes | Collected Iowa city data & routes |
+| **Implement A*** | Implemented A* and haversine | Verified graph connectivity |
+| **Create an Interface** | Connected GUI to A* | Designed GUI layout |

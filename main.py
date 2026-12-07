@@ -7,6 +7,13 @@ from functools import partial
 
 # =================== Loading Data ===================
 def load_data(filename='world_data.json'):
+    """
+    Loads the city and road network data from a JSON file.
+    Args: 
+        filename (str): The path to the JSON file.
+    Returns:
+        tuple: A tuple containing two dictionaries (cities, roads).
+    """
     try:
         with open(filename, 'r', encoding='utf-8') as file:
             data = json.load(file)
@@ -21,13 +28,16 @@ def haversine(lat1, lon1, lat2, lon2):
     """
     Calculates the great-circle distance between two points on Earth using the Haversine formula.
     This is used as the heuristic function(h) to estimate the remaining distance to the goal.
-        R: Radius of the earth (miles)
-        r1, r2: Convert latitude from degrees to radians
-        dlat: The difference of latitude
-        dlon: The difference of longtitude
-        a: The core of the Haversine formula
-        c: calculate the central angel between two points using atan2 for numerical stability
-    return: distance = Earth's radius * central angle
+    Args:
+        R (float): Radius of the earth (miles)
+        r1, r2 (float): Convert latitude from degrees to radians
+        dlat (float): The difference of latitude
+        dlon (float): The difference of longtitude
+        a (float): The core of the Haversine formula
+        c (float): calculate the central angel between two points using atan2 for numerical stability.
+    
+    Returns:
+        Distance (float) = Earth's radius * central angle: Distance between the two points in miles.
     """
     R = 3958.8
     r1, r2 = math.radians(lat1), math.radians(lat2)
@@ -38,6 +48,18 @@ def haversine(lat1, lon1, lat2, lon2):
     return R * c
 
 def heuristic(city_a, city_b, mode):
+    """
+    Calculates the estimated cost (h-value) from the current city to the goal city.
+    In "Distance" mode, it returns the straight-line distance in miles.
+    In "Fastest time" mode, it converts the distance to time (minutes) 
+    assuming a maximum speed of 70 mph to ensure the heuristic is admissible.
+    Args:
+        city_a (str): The name of the current city.
+        city_b (str): The name of the goal city.
+        mode (str): The optimization mode ("Fastest time" or "Distance").
+    Returns:
+        float: The estimated cost (h-value).
+    """
     lat1, lon1 = CITIES[city_a]['lat'], CITIES[city_a]['lon']
     lat2, lon2 = CITIES[city_b]['lat'], CITIES[city_b]['lon']
     dist = haversine(lat1, lon1, lat2, lon2)
@@ -50,6 +72,18 @@ def heuristic(city_a, city_b, mode):
 
 # =================== Algorithms ===================
 def A_star(start, goal, mode="Fastest time"):
+    """
+    Executes the A* search algorithm to find the optimal path between two cities.
+    Args:
+        start (str): The starting city name (e.g., "Chicago, IL").
+        goal (str): The destination city name (e.g., "Des Moines, IA").
+        mode (str): The optimization mode ("Fastest time" or "Distance").
+    Returns:
+        tuple: (result_dict, error_message)
+            - If successful, result_dict contains 'path', 'segments', 'total_time', 
+              'total_distance', 'total_cost', and 'mode'. error_message is None.
+            - If failed, result_dict is None, and error_message contains the reason.
+    """
     start = start.split(',')[0].strip()
     goal = goal.split(',')[0].strip()
 
@@ -130,6 +164,16 @@ def A_star(start, goal, mode="Fastest time"):
     }, None
 
 def on_search(start_combo, goal_combo, objective_var, output_text):
+    """
+    Event handler triggered when the "Find Route" button is clicked.
+    It retrieves the user's selections, runs the A* algorithm, and updates 
+    the Tkinter Text widget with the formatted route details.
+    Args:
+        start_combo (ttk.Combobox): The combobox containing the start city.
+        goal_combo (ttk.Combobox): The combobox containing the goal city.
+        objective_var (tk.StringVar): The variable holding the selected optimization mode.
+        output_text (tk.Text): The text widget where the results will be displayed.
+    """
     start = start_combo.get()
     goal = goal_combo.get()
     mode = objective_var.get()
